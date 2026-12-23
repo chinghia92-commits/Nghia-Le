@@ -5,6 +5,7 @@
 **Dùng:** tải file [`index.html`](index.html) về máy rồi bấm đúp để mở bằng Chrome, Edge, Firefox hoặc Safari.
 
 - Gõ từ khóa sản phẩm (MMA, toluene, cà phê…) để nhận chữ đề xuất, sau đó sửa tùy ý. Chữ đã sửa có thể lưu lại cho lần sau.
+- Ô **Giá bán**: gõ `25000/kg` sẽ thành `25.000 đ/kg`. Giá được nhớ riêng theo từng từ khóa.
 - 8 bố cục, 6 khổ ảnh. Kéo thả, đổi cỡ, đổi màu từng phần, hoàn tác được.
 - Lưu nhiều logo, tách nền trắng, lấy màu từ logo.
 - Xuất JPG hoặc PNG đến 3000 px cạnh ngắn (tối đa 16,7 megapixel). Xuất được nhiều ảnh cùng lúc.
