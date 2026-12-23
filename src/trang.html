@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Chèn logo và chữ</title>
+<meta name="claude:search" content="Công cụ chèn logo và chữ lên ảnh sản phẩm bằng tiếng Việt. Gõ từ khóa sản phẩm để nhận chữ đề xuất, chọn bố cục, kéo thả để chỉnh, lưu nhiều logo và tải ảnh PNG hoặc JPG độ phân giải cao. Trình dựng ảnh kiểu Canva thu gọn, đóng dấu logo hàng loạt; khung ảnh lớn bên cạnh bảng điều khiển trắng.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>/*FONTS*/
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16181d);--ink:light-dark(#171a24,#f1f1ee);--mu:light-dark(#5a5e6b,#a9adb8);--ln:light-dark(#dcdcd8,#343841);--st:light-dark(#d9d7d1,#0c0d10);--f:light-dark(#f4f3f0,#22252c);--b:light-dark(#2b3a82,#93a4f5);--bt:light-dark(#fff,#10131f);--g:light-dark(#00704a,#4cc795);--r:light-dark(#b3261e,#ff9a91)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 "Be Vietnam Pro",system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/minmax(300px,380px) minmax(0,1fr);overflow:hidden}
+h1{font-size:18px;font-weight:800;margin:0;line-height:1.1;margin-right:auto}h2{font-size:16px;font-weight:700;margin:0 0 8px}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--ln)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{white-space:nowrap}.h>button{flex:none}.dx button,.the{white-space:normal}button,select,.nut{min-height:44px;border:1px solid var(--ln);background:var(--bg);border-radius:9px;padding:0 14px;cursor:pointer}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.nut:hover{border-color:var(--b)}button:disabled{opacity:.4;cursor:default}
+.chinh{background:var(--b);color:var(--bt);border-color:var(--b);font-weight:700}
+:focus-visible,.nut:focus-within{outline:3px solid var(--g);outline-offset:2px}
+.vuong{width:44px;padding:0;display:grid;place-items:center;flex:none}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+input[type=text],textarea{width:100%;font-size:16px;padding:9px 12px;border:1px solid var(--ln);border-radius:9px;background:var(--f);resize:vertical;min-height:44px}
+textarea{display:block;field-sizing:content;max-height:220px}
+input[type=color]{width:44px;height:44px;padding:3px;border:1px solid var(--ln);border-radius:9px;background:var(--bg);cursor:pointer;flex:none}
+input[type=range]{width:100%;height:32px;accent-color:var(--b)}input[type=checkbox]{width:20px;height:20px;accent-color:var(--b);flex:none}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+aside{border-right:1px solid var(--ln);display:grid;grid-template-rows:auto minmax(0,1fr)}
+nav{display:flex;border-bottom:1px solid var(--ln);padding:0 6px}nav button{flex:1;border:0;border-radius:0;background:none;padding:0 4px;color:var(--mu);border-bottom:3px solid transparent}
+nav button[aria-selected=true]{color:var(--b);border-color:var(--b);font-weight:700}
+.tab{overflow-y:auto;padding:16px;overscroll-behavior:contain}.tab>section{margin-bottom:24px}
+.h{display:flex;gap:8px;align-items:center}.h.w{flex-wrap:wrap}.g{flex:1}
+p{margin:6px 0;color:var(--mu);font-size:14px}
+.o{margin-bottom:12px}.o>.h{justify-content:space-between;margin-bottom:3px}.o label{font-weight:700}.o .bat{display:flex;gap:7px;align-items:center;font-weight:500;color:var(--mu);font-size:14px;cursor:pointer;min-height:28px}
+.dx{display:grid;gap:8px;margin-top:10px}.dx button{text-align:left;padding:9px 12px;line-height:1.35;height:auto}.dx b{display:block}.dx span{color:var(--mu);font-size:14px;display:block}
+.luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.the{padding:6px;height:auto;display:grid;gap:5px;justify-items:center;align-content:space-between;position:relative;font-size:14px}.the canvas,.the img{width:100%;border-radius:5px;display:block}
+.the[aria-pressed=true]{border-color:var(--b);box-shadow:0 0 0 2px var(--b)}
+.lg img{height:64px;object-fit:contain;background:#fff;padding:6px}.boc{position:relative}.boc .the{width:100%}.xoa{position:absolute;right:4px;top:4px;width:32px;min-height:32px;padding:0;display:grid;place-items:center;border-radius:50%}.xoa svg{width:15px;height:15px}
+.an3{grid-template-columns:repeat(3,minmax(0,1fr))}.an3 .the img{aspect-ratio:1;object-fit:cover}
+.mau{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}.mau button{padding:0;overflow:hidden;display:grid;grid-template-columns:2fr 1fr}.mau i{height:42px}.mau [aria-pressed=true]{box-shadow:0 0 0 3px var(--b)}
+.vt{display:grid;grid-template-columns:repeat(3,48px);gap:5px}.vt button{padding:0}.vt button[aria-pressed=true]{background:var(--b)}
+main{background:var(--st);display:grid;grid-template-rows:minmax(0,1fr) auto;position:relative}
+#san{position:relative;display:grid;place-items:center;overflow:hidden;margin:18px}
+#khung{position:relative;touch-action:none;box-shadow:0 8px 34px rgba(0,0,0,.25);cursor:grab;outline-offset:4px}#cv{display:block;width:100%;height:100%}
+#sel{position:absolute;border:2px solid #0a84ff;box-shadow:0 0 0 1px #fff;pointer-events:none}#keo{position:absolute;right:-13px;bottom:-13px;width:26px;height:26px;border-radius:50%;background:#0a84ff;border:3px solid #fff;pointer-events:auto;cursor:nwse-resize;touch-action:none}
+.gn{position:absolute;background:#ff2d87;pointer-events:none}#gx{width:1px;left:50%;top:0;bottom:0}#gy{height:1px;top:50%;left:0;right:0}
+#tt{background:var(--bg);border-top:1px solid var(--ln);padding:8px 14px;min-height:61px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#tt p{margin:0}#tt select{max-width:150px}#tt [aria-pressed=true]{background:var(--b);color:var(--bt)}#tt label{font-size:14px}#tt .z{width:120px}
+#tb{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:9px;max-width:92%;z-index:5;font-size:14px}
+.tha{outline:4px dashed var(--g);outline-offset:-8px}
+@media(max-width:640px){body{grid-template:auto minmax(0,44%) minmax(0,1fr)/minmax(0,1fr)}h1{flex:1 0 auto;order:-3;font-size:16px;white-space:nowrap}#tai svg{display:none}#hoan,#lai{order:-2}#tai{order:-1}header{padding:6px 10px;gap:6px}header select{flex:1 1 28%;padding:0 6px}main{grid-row:2}aside{grid-row:3;border:0;border-top:1px solid var(--ln)}#san{margin:10px}#tt{flex-wrap:nowrap;overflow-x:auto;padding:5px 10px;min-height:54px}#tt>*{flex:none}#tt>p{flex:1}}
+@media(max-width:380px){#lai{display:none}}
+</style></head><body>
+<svg style="display:none"><defs>
+<g id="i-l"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></g><g id="i-r"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></g>
+<g id="i-t"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></g><g id="i-u"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></g><g id="i-x"><path d="M5 5l14 14M19 5 5 19"/></g>
+<g id="i-cl"><path d="M4 6h16M4 12h10M4 18h13"/></g><g id="i-cc"><path d="M4 6h16M7 12h10M5 18h14"/></g><g id="i-cr"><path d="M4 6h16M10 12h10M7 18h13"/></g><g id="i-e"><path d="M3 3l18 18M10 5.2A10 10 0 0 1 22 12a14 14 0 0 1-3 4M6 6.500A14 14 0 0 0 2 12a10.500 10.500 0 0 0 15 6"/></g>
+</defs></svg>
+<header><h1>Chèn logo và chữ</h1>
+<button class="vuong" id="hoan" aria-label="Hoàn tác" title="Hoàn tác (Ctrl+Z)"><svg><use href="#i-l"/></svg></button><button class="vuong" id="lai" aria-label="Làm lại" title="Làm lại (Ctrl+Y)"><svg><use href="#i-r"/></svg></button>
+<select id="size" aria-label="Khổ ảnh"><option value="1:1">Vuông 1:1</option><option value="4:5">Dọc 4:5</option><option value="9:16">Story 9:16</option><option value="16:9">Ngang 16:9</option><option value="4:3">Ngang 4:3</option><option value="goc">Theo ảnh gốc</option></select>
+<select id="ql" aria-label="Độ nét"><option value="1080">Chuẩn 1080</option><option value="2160">Rất nét 2160</option><option value="3000">In ấn 3000</option></select>
+<select id="fmt" aria-label="Định dạng"><option value="jpg">JPG</option><option value="png">PNG</option></select>
+<button class="chinh nut" id="tai"><svg><use href="#i-t"/></svg>Tải ảnh</button></header>
+<aside><nav role="tablist" id="nav"></nav>
+<div class="tab" id="t-chu">
+ <section><h2><label for="q">Từ khóa sản phẩm</label></h2><form class="h" id="fq"><input type="text" id="q" autocomplete="off" placeholder="Ví dụ: MMA, toluene, cà phê"><button class="chinh">Đề xuất</button></form><p id="qn"></p><div class="dx" id="dx"></div></section>
+ <section><h2>Chữ trên ảnh</h2><div id="o"></div><div class="h w"><button id="them">Thêm dòng chữ</button><button id="luu">Lưu chữ cho từ khóa này</button></div></section>
+</div>
+<div class="tab" id="t-anh" hidden>
+ <section><h2>Ảnh sản phẩm</h2><label class="nut chinh" style="width:100%"><svg><use href="#i-u"/></svg>Chọn ảnh từ máy<input type="file" id="fa" accept="image/*" multiple></label><p>Chọn được nhiều ảnh cùng lúc; tất cả dùng chung logo, chữ và bố cục. Có thể kéo thả hoặc dán ảnh vào trang.</p><div class="luoi an3" id="la"></div></section>
+ <section id="ca"><h2>Ảnh đang chọn</h2><label for="az">Phóng to</label><input type="range" id="az" min="1" max="4" step=".01"><label class="h" style="min-height:44px"><input type="checkbox" id="av">Hiện trọn ảnh, không cắt</label><p id="an"></p><button id="ta">Tải tất cả ảnh</button></section>
+</div>
+<div class="tab" id="t-logo" hidden>
+ <section><h2>Logo đã lưu</h2><div class="luoi lg" id="ll"></div><p>Logo được lưu trong trình duyệt này, lần sau mở lại vẫn còn. Nên dùng file PNG nền trong, rộng từ 1000 px.</p><label class="nut" style="width:100%"><svg><use href="#i-u"/></svg>Thêm logo<input type="file" id="fl" accept="image/*" multiple></label></section>
+ <section><h2>Vị trí</h2><div class="h" style="align-items:flex-start;gap:16px"><div class="vt" id="vt"></div><button id="va">Theo bố cục</button></div></section>
+ <section><label for="ls">Cỡ logo</label><input type="range" id="ls" min=".4" max="2" step=".02"><label for="lm">Độ rõ</label><input type="range" id="lm" min=".15" max="1" step=".01"><label for="ln">Nền trắng sau logo</label><select id="ln" style="width:100%"><option value="auto">Theo bố cục</option><option value="co">Luôn có</option><option value="khong">Không có</option></select><label class="h" style="min-height:44px;margin-top:6px"><input type="checkbox" id="lo">Hiện logo trên ảnh</label><button id="lx">Xóa nền trắng của logo đang chọn</button></section>
+</div>
+<div class="tab" id="t-kieu" hidden>
+ <section><h2>Bố cục</h2><div class="luoi" id="lb"></div></section>
+ <section><h2>Màu</h2><div class="mau" id="mm"></div><div class="h w" style="margin-top:10px"><label class="h"><input type="color" id="p">Màu chính</label><label class="h"><input type="color" id="a">Màu nhấn</label></div><button id="ml" style="margin-top:10px">Lấy màu từ logo</button></section>
+ <section><h2><label for="font">Kiểu chữ</label></h2><select id="font" style="width:100%"></select></section>
+ <section><button id="xd">Trả mọi chỉnh tay về ban đầu</button></section>
+</div></aside>
+<main><div id="san"><div id="khung" tabindex="0" role="application" aria-label="Khung ảnh. Bấm vào chữ hoặc logo để chọn, dùng phím mũi tên để di chuyển."><canvas id="cv"></canvas><i class="gn" id="gx" hidden></i><i class="gn" id="gy" hidden></i><div id="sel" hidden><i id="keo"></i></div></div></div><div id="tt"></div><div id="tb" role="status" hidden></div></main>
+<script>{
+const LOGO_SPLUX='/*LOGO*/';
+/*GOIY*/
+/*VE*/
+/*APP*/
+}</script></body></html>
