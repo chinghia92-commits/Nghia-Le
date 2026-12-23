@@ -169,7 +169,7 @@ kh.addEventListener('pointerup',tha);kh.addEventListener('pointercancel',tha);
 kh.addEventListener('dblclick',()=>{if(chon==='hop')return;if(chon&&chon!=='logo'){moTab('chu');$('x-'+chon)?.focus()}else if(chon)moTab('logo')});
 kh.addEventListener('wheel',e=>{const a=anh[ci];if(!a)return;e.preventDefault();a.k.z=Math.max(1,Math.min(4,a.k.z*Math.exp(-e.deltaY*.0015)));$('az').value=a.k.z;ve1();suaCham()},{passive:false});
 kh.addEventListener('keydown',e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m&&chon){e.preventDefault();const s=e.shiftKey?.02:.004;doiDich(dich(),m[0]*s,m[1]*s);ve1();chotCham()}else if((e.key==='Delete'||e.key==='Backspace')&&chon){e.preventDefault();an()}else if(e.key==='Escape'){chon=null;veTt();ve1()}});
-addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||/^(TEXTAREA|INPUT)$/.test(e.target.tagName)&&!/range|color|checkbox/.test(e.target.type))return;const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();lui(e.shiftKey?1:-1)}else if(k==='y'){e.preventDefault();lui(1)}});
+addEventListener('keydown',e=>{if($('kq').open)return;if(!(e.ctrlKey||e.metaKey)||/^(TEXTAREA|INPUT)$/.test(e.target.tagName)&&!/range|color|checkbox/.test(e.target.type))return;const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();lui(e.shiftKey?1:-1)}else if(k==='y'){e.preventDefault();lui(1)}});
 $('hoan').onclick=()=>lui(-1);$('lai').onclick=()=>lui(1);
 
 // ---------- Xuất ảnh ----------
@@ -179,14 +179,39 @@ const sach=s=>s.replace(/[\\/:*?"<>|\n]+/g,' ').replace(/\s+/g,' ').trim().slice
 function tenFile(i,n){const l=logos.find(l=>l.id===st.logo.id),h=l&&st.logo.on?(l.id==='splux'?'S PLUX':l.name.replace(' (nền trong)','')):'';return sach([st.file||st.txt.title||'Ảnh sản phẩm',h].filter(Boolean).join(' - ')+(n>1?' '+(i+1):''))+'.'+st.fmt}
 async function xuat(i,n){
   const a=anh[i],[W,H]=kich(a),c=document.createElement('canvas');ve(c,W,H,st,a?.img,a?{...a.k}:null,lay());
-  const blob=await new Promise(r=>c.toBlob(r,st.fmt==='png'?'image/png':'image/jpeg',.95));c.width=c.height=1;if(!blob)throw new Error('trống');const ten=tenFile(i,n);
-  if(trongClaude){if(!xuong)xuong=await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(r,4000,null))]);if(!xuong)throw new Error('claude');await xuong.save({filename:ten,data:blob})}
-  else{const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=ten;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
-  return`${W} × ${H} px`}
+  const blob=await new Promise(r=>c.toBlob(r,st.fmt==='png'?'image/png':'image/jpeg',.95));c.width=c.height=1;if(!blob)throw new Error('trống');
+  return{ten:tenFile(i,n),blob,url:URL.createObjectURL(blob),kt:`${W} × ${H} px`}}
+// Nhiều nơi chặn tải file mà không báo lỗi (trình duyệt trong Zalo/Facebook, khung xem trước, ứng dụng trên iPhone),
+// nên ảnh luôn được hiện ra để lưu bằng cách khác, và không bao giờ báo "đã tải" khi chưa chắc.
+const UA=navigator.userAgent,laIos=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),trongApp=/Zalo|FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Line\//i.test(UA),cham=matchMedia('(pointer:coarse)').matches;
+let trongKhung=false;try{trongKhung=window.self!==window.top}catch{trongKhung=true}
+let kqua=[];
+const keo1=o=>{const l=document.createElement('a');l.href=o.url;l.download=o.ten;document.body.append(l);l.click();l.remove()};
+async function luuClaude(o){
+  if(!xuong)xuong=await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(r,4000,null))]);
+  if(!xuong)throw{code:'unavailable'};await xuong.save({filename:o.ten,data:o.blob})}
+async function luuHet(){
+  if(trongClaude){for(const o of kqua)await luuClaude(o);return}
+  for(const[i,o]of kqua.entries()){if(i)await new Promise(r=>setTimeout(r,350));keo1(o)}}
+function hienKq(loi){
+  const n=kqua.length,fs=kqua.map(o=>new File([o.blob],o.ten,{type:o.blob.type}));let cs=false;try{cs=!trongClaude&&cham&&!!navigator.canShare?.({files:fs})}catch{}
+  $('kqt').textContent=n>1?`${n} ảnh đã sẵn sàng`:`Ảnh đã sẵn sàng, ${kqua[0].kt}`;
+  $('kqm').textContent=loi||(trongApp?'Bạn đang mở trang trong một ứng dụng khác (Zalo, Facebook…) nên có thể không lưu được ảnh. Hãy mở trang bằng Chrome hoặc Safari.'
+    :trongKhung&&!trongClaude?'Khung xem này có thể chặn tải file. Hãy mở trang web của ứng dụng bằng Chrome, Edge hoặc Safari.'
+    :cs?'Bấm “Lưu hoặc chia sẻ” rồi chọn Lưu hình ảnh. Bạn cũng có thể nhấn giữ vào ảnh để lưu.'
+    :cham?'Nếu chưa thấy file, hãy nhấn giữ vào ảnh rồi chọn Lưu hình ảnh.':'File thường nằm trong thư mục Tải xuống (Downloads). Nếu không thấy, bấm chuột phải vào ảnh rồi chọn Lưu hình ảnh thành…');
+  $('kqw').hidden=!(trongApp||(trongKhung&&!trongClaude)||loi);$('kqc').hidden=!cs;$('kql').className=cs?'':'chinh';$('kql').textContent=n>1?'Tải lại các file':'Tải lại file';if(laIos&&!trongClaude)$('kql').textContent=n>1?'Tải các file':'Tải file';
+  $('kqa').innerHTML=kqua.map(o=>`<figure><img alt="${esc(o.ten)}" src="${o.url}"><figcaption>${esc(o.ten)}</figcaption></figure>`).join('');$('kqa').className=n>1?'nhieu':'';
+  $('kqc').onclick=async()=>{try{await navigator.share({files:fs})}catch(e){if(e.name!=='AbortError')$('kqm').textContent='Máy không mở được bảng chia sẻ. Hãy nhấn giữ vào ảnh để lưu.'}};
+  if(!$('kq').open)$('kq').showModal()}
+const loiClaude=e=>e?.code==='declined'?'Bạn đã hủy lưu. Bấm “Tải lại file” nếu muốn lưu.':e?.code==='rate_limited'?'Đang có một yêu cầu lưu khác. Chờ một lát rồi bấm “Tải lại file”.':'Nơi đang xem không cho tải file. Hãy mở trang web của ứng dụng bằng trình duyệt.';
+$('kql').onclick=async()=>{try{await luuHet()}catch(e){$('kqm').textContent=loiClaude(e);$('kqw').hidden=false}};
+$('kqd').onclick=()=>$('kq').close();$('kq').addEventListener('close',()=>{const c=kqua;kqua=[];$('kqa').innerHTML='';setTimeout(()=>c.forEach(o=>URL.revokeObjectURL(o.url)),30000)});
 async function taiVe(ds){
-  $('tai').disabled=$('ta').disabled=true;let xong=0,kt='';
-  try{await napFont();for(const i of ds){bao(ds.length>1?`Đang xuất ảnh ${xong+1}/${ds.length}…`:'Đang xuất ảnh…',60000);await new Promise(r=>setTimeout(r,30));kt=await xuat(i,ds.length);xong++;if(ds.length>1)await new Promise(r=>setTimeout(r,350))}bao(ds.length>1?`Đã xuất ${xong} ảnh.`:`Đã xuất ảnh ${kt}.`)}
-  catch(e){bao(e.message==='claude'?'Bản xem này không cho tải file. Hãy mở trang bằng tài khoản Claude của bạn, hoặc dùng file index.html trên máy.':`Đã xuất ${xong}/${ds.length} ảnh rồi dừng: file bị từ chối hoặc máy thiếu bộ nhớ. Thử lại, hoặc chọn độ nét thấp hơn.`,7000)}
+  $('tai').disabled=$('ta').disabled=true;kqua=[];
+  try{await napFont();for(const i of ds){bao(ds.length>1?`Đang tạo ảnh ${kqua.length+1}/${ds.length}…`:'Đang tạo ảnh…',60000);await new Promise(r=>setTimeout(r,30));kqua.push(await xuat(i,ds.length))}$('tb').hidden=true;
+    let loi='';if(!laIos||trongClaude)try{await luuHet()}catch(e){loi=loiClaude(e)}hienKq(loi)}
+  catch(e){console.error(e);if(kqua.length)hienKq('Máy thiếu bộ nhớ nên chỉ tạo được một phần ảnh. Hãy chọn độ nét thấp hơn cho các ảnh còn lại.');else bao('Không tạo được ảnh, có thể do máy thiếu bộ nhớ. Hãy chọn độ nét thấp hơn rồi thử lại.',7000)}
   $('tai').disabled=$('ta').disabled=false}
 $('tai').onclick=()=>taiVe([ci]);$('ta').onclick=()=>taiVe(anh.map((_,i)=>i));
 for(const i of['size','ql','fmt'])$(i).onchange=e=>{st[i]=e.target.value;ven();ghiNet();chot()};
